@@ -27,7 +27,7 @@
   <img src="docs/assets/overview.png" width="560" alt="An iceberg separates observed benchmark outcomes from two properties studied through internal measurements: progress toward generalization and adversarial transferability.">
 </p>
 
-*Figure 1 from the [paper](https://arxiv.org/pdf/2612.40643). Internal measurements connect the computation behind individual decisions to patterns of behavior across training runs and models.*
+*Internal measurements connect the computation behind individual decisions to patterns of behavior across training runs and models.*
 
 ## Research overview
 
