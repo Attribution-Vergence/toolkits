@@ -1,0 +1,167 @@
+defaults:
+  - dataset: mod_sum_dataset
+  - logging: default
+  - model: grokk_model
+  - _self_
+
+dataset:
+  frac_train: 0.35
+  p: 97
+  dataset_seed: ${train.global_seed}
+
+model:
+  transformer_config:
+    pre_norm: true
+
+train:
+  num_workers: 0
+  bsize: 512
+  eval_every: 10
+  eval_batches: 8
+  max_steps: 60000
+  preferred_torch_backend: auto
+  global_seed: 0
+  save_checkpoints_every: 50000
+  # Note: Use null to represent None in hydra config (https://stackoverflow.com/questions/76567692/hydra-how-to-express-none-in-config-files)
+  load_checkpoint_from_dir: null
+  lr_scheduler:
+    lr_scheduler_type: constant
+    warmup_steps: 10
+  optimizer:
+    lr: 1e-3
+    betas: [0.9, 0.98]
+    weight_decay: 0.05
+    eps: 1e-6
+    clip_grad_norm_max_norm: 1.0
+  early_stop:
+    enabled: true
+    val_accuracy: 0.99
+    val_accuracy_step_multiplier: 2
+
+validation_analysis:
+  strategy: deterministic_full_split
+  batch_size: 512
+
+validation_threshold_refinement:
+  enabled: true
+  thresholds: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.99]
+  save_checkpoints: true
+
+isolate_periodic_analysis_rng: true
+
+# This entry computes fixed nested prefixes and both all/last-token scopes.
+dense_prefix_analysis:
+  enabled: true
+  compute_every: 200
+  compute_global_lid: false
+
+mean_local_lid_analysis:
+  enabled: true
+  compute_every: 200
+  sample_sizes: [64, 256, 1024]
+  k: 64
+
+trajectory_analysis:
+  enabled: false
+  dense_until_step: 400
+  dense_every: 10
+  sparse_every: 200
+
+topological_analysis:
+  compute_estimates_every: 60001
+  create_projection_plot_every: 20000
+  max_number_of_topo_batches: 100
+  sampling_seed: 0
+  # Legacy topological analysis is outside the training horizon; LID uses
+  # mean_local_lid_analysis above.
+  number_of_samples_choices: 
+  - 64
+  - 256
+  - 1024
+  absolute_n_neighbors_choices:
+  - 64
+  - 128
+  token_restriction_mode_choices:
+  - restrict_to_operands
+  - take_all
+  make_copy_of_dataloader: true
+
+attribution_vergence:
+  enabled: true
+  # Dense-prefix analysis performs the main measurement every 200 steps.
+  # Avoid a second, single-chunk measurement at the same checkpoint.
+  compute_every: 60001
+  splits:
+  - train
+  attr_batch_size: 64
+  segment_steps: 1
+  ig_steps: 32
+  ig_method: gausslegendre
+  integration_protocol: endpoint_transition
+  path_batch_size: 16
+  stream_batch_size: 1
+  vergence_strategy: streaming_field
+  attention_layer: 0
+  attention_layers: [0, 1]
+  attention_query_index: -1
+  attention_query_mode: all
+  # Optional fixed-routing probing of a block's output MLP projection (ff2).
+  # Set [1] to probe the second Transformer block.
+  mlp_layers: [0, 1]
+  mlp_projection: ff2
+  dynamic_routing:
+    mode: full_transition
+    track_components: true
+    validate_closure: true
+    closure_atol: 1.0e-5
+    closure_rtol: 1.0e-4
+  reduction:
+    mode: post_l1
+    sample_reduction: mean
+    zero_mass: zero
+    strict: true
+  # These positions define the model-input interpolation path only. They do
+  # not select Attention Value/source positions in deeper modules.
+  model_input_variable_positions:
+  - 0
+  - 2
+  model_input_fixed_positions:
+  - 1
+  - 3
+  # Every probed Attention layer retains its complete contextualized K/source
+  # axis. In particular, layer 1 sources cannot be reduced to input positions
+  # [0, 2] after layer 0 has mixed information across token positions.
+  module_source_positions: all
+  sample_offset: 0
+
+wandb:
+  use_wandb: false
+  wandb_project: grokking_replica
+  # In the python code, the absolute path to the wandb directory is set to
+  # $GROKKING_REPOSITORY_BASE_PATH/wandb_dir
+  wandb_dir: wandb/${wandb.wandb_project}/
+  wandb_notes: "default notes"
+  watch:
+    log: "gradients"
+    log_freq: 5000
+
+hydra:
+  # Notes:
+  # - We add the millisecond to the timestamp via '%f' to ensure that the directory is unique
+  #   when using multirun on the cluster.
+  run:
+    dir: outputs/run/${hydra.job.name}/${now:%Y-%m-%d}/${now:%H-%M-%S.%f}/
+  sweep:
+    dir: outputs/multirun/${hydra.job.name}/${now:%Y-%m-%d}/${now:%H-%M-%S.%f}/
+    subdir: ${sanitize_override_dirname:${hydra.job.override_dirname}}/seed=${train.global_seed}/
+  job:
+    chdir: False
+    config:
+      override_dirname:
+        exclude_keys:
+          - train.global_seed
+          - wandb.use_wandb
+          - wandb.wandb_project
+
+
+  

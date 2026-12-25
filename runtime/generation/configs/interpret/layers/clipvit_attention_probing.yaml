@@ -1,0 +1,186 @@
+# CLIP ViT Attention Probing Configuration
+
+# Model information
+model_name: "clip"
+model_id: "ViT-B/32"
+
+# Attention proxy configuration
+attention_proxy:
+  enabled: true
+  # Hook all 12 layers for attention map and value matrix
+  attention_layer_indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+
+# Preprocessing
+preprocessing:
+  image_size: 224
+  mean: [0.481, 0.458, 0.408]
+  std: [0.269, 0.261, 0.276]
+
+# =============================================================================
+# Target Layers
+# =============================================================================
+
+target_layers:
+
+  # -------------------------------------------------------------------------
+  # Attention Layers (Hook Attention Map & Value Matrix)
+  # Shape: [B, seq+1, hidden] for CLIP ViT-B/32
+  # -------------------------------------------------------------------------
+
+  - name: "clip.visual.transformer.resblocks.0.attention"
+    description: "CLIP Layer 0 Attention block"
+    layer_index: 0
+    capture_type: "attention_output"
+    is_attn_map: true
+    dynamic_routing:
+      mode: full_transition
+      track_components: false
+      validate_closure: false
+    output_index: 0
+
+  - name: "clip.visual.transformer.resblocks.1.attention"
+    description: "CLIP Layer 1 Attention block"
+    layer_index: 1
+    capture_type: "attention_output"
+    is_attn_map: true
+    dynamic_routing:
+      mode: full_transition
+      track_components: false
+      validate_closure: false
+    output_index: 0
+
+  - name: "clip.visual.transformer.resblocks.2.attention"
+    description: "CLIP Layer 2 Attention block"
+    layer_index: 2
+    capture_type: "attention_output"
+    is_attn_map: true
+    dynamic_routing:
+      mode: full_transition
+      track_components: false
+      validate_closure: false
+    output_index: 0
+
+  - name: "clip.visual.transformer.resblocks.3.attention"
+    description: "CLIP Layer 3 Attention block"
+    layer_index: 3
+    capture_type: "attention_output"
+    is_attn_map: true
+    dynamic_routing:
+      mode: full_transition
+      track_components: false
+      validate_closure: false
+    output_index: 0
+
+  - name: "clip.visual.transformer.resblocks.4.attention"
+    description: "CLIP Layer 4 Attention block"
+    layer_index: 4
+    capture_type: "attention_output"
+    is_attn_map: true
+    dynamic_routing:
+      mode: full_transition
+      track_components: false
+      validate_closure: false
+    output_index: 0
+
+  - name: "clip.visual.transformer.resblocks.5.attention"
+    description: "CLIP Layer 5 Attention block (mid)"
+    layer_index: 5
+    capture_type: "attention_output"
+    is_attn_map: true
+    dynamic_routing:
+      mode: full_transition
+      track_components: false
+      validate_closure: false
+    output_index: 0
+
+  - name: "clip.visual.transformer.resblocks.6.attention"
+    description: "CLIP Layer 6 Attention block"
+    layer_index: 6
+    capture_type: "attention_output"
+    is_attn_map: true
+    dynamic_routing:
+      mode: full_transition
+      track_components: false
+      validate_closure: false
+    output_index: 0
+
+  - name: "clip.visual.transformer.resblocks.7.attention"
+    description: "CLIP Layer 7 Attention block"
+    layer_index: 7
+    capture_type: "attention_output"
+    is_attn_map: true
+    dynamic_routing:
+      mode: full_transition
+      track_components: false
+      validate_closure: false
+    output_index: 0
+
+  - name: "clip.visual.transformer.resblocks.8.attention"
+    description: "CLIP Layer 8 Attention block"
+    layer_index: 8
+    capture_type: "attention_output"
+    is_attn_map: true
+    dynamic_routing:
+      mode: full_transition
+      track_components: false
+      validate_closure: false
+    output_index: 0
+
+  - name: "clip.visual.transformer.resblocks.9.attention"
+    description: "CLIP Layer 9 Attention block"
+    layer_index: 9
+    capture_type: "attention_output"
+    is_attn_map: true
+    dynamic_routing:
+      mode: full_transition
+      track_components: false
+      validate_closure: false
+    output_index: 0
+
+  - name: "clip.visual.transformer.resblocks.10.attention"
+    description: "CLIP Layer 10 Attention block"
+    layer_index: 10
+    capture_type: "attention_output"
+    is_attn_map: true
+    dynamic_routing:
+      mode: full_transition
+      track_components: false
+      validate_closure: false
+    output_index: 0
+
+  - name: "clip.visual.transformer.resblocks.11.attention"
+    description: "CLIP Layer 11 Attention block (final)"
+    layer_index: 11
+    capture_type: "attention_output"
+    is_attn_map: true
+    dynamic_routing:
+      mode: full_transition
+      track_components: false
+      validate_closure: false
+    output_index: 0
+
+# =============================================================================
+# Attention Proxy Mapping
+# =============================================================================
+# When attention_proxy.enabled=true, the following keys are populated:
+#
+# cache.attn_map_evals:
+#   - "visual.transformer.resblocks.0.attention.attn_map_proxy"  → attention map
+#   - ... (all 12 layers)
+#
+# cache.layer_evals:
+#   - "visual.transformer.resblocks.0.attention.value_proxy"     → value matrix
+#   - ... (all 12 layers)
+#
+# cache.layer_gradients:
+#   - "visual.transformer.resblocks.0.attention.value_proxy"     → value gradients
+#   - ... (all 12 layers)
+#
+# Note: attn_map_proxy does NOT have gradients (intentionally)
+
+# Default layer
+default_layer: "clip.visual.transformer.resblocks.5.attention"
+
+# Metadata
+total_layers: 12
+architecture: "CLIP_ViT"

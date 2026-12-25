@@ -1,0 +1,13 @@
+defaults:
+  - train_grokk
+  - override dataset: permutation_group_dataset
+  - _self_
+
+dataset:
+  operation: sandwich
+  frac_train: 0.45
+
+train:
+  optimizer:
+    lr: 0.002
+    weight_decay: 0.3

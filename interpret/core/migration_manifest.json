@@ -1,0 +1,105 @@
+{
+  "source": "backups/interpret_architecture_baseline_20261007_v4/snapshot/sources_root/interpret/geometry_core.py",
+  "source_sha256": "42f977f9a5a84935767261fda6c5de5fb0d00ffdb2d607e65c5327839240d3bb",
+  "transformer": "working_goal/support/consolidate_statistics_core_v2.py",
+  "transformer_sha256": "39834c6b330a3a26769c65c02c265febeddf06b967e521482d073c836c186ae9",
+  "python_version": "3.11.14",
+  "formatter": "25.11.0",
+  "transformations": [
+    "Adjust routing relative import level to core package.",
+    "Remove state.compute; canonical FinalAttributionState.from_moments constructor/annotation.",
+    "Rename final-state attributes for statistics; replace dictionary finalization with LocalStatistics.",
+    "Reject non-canonical final states at the typed statistic boundary.",
+    "Raw terminal signed/L1 reduction retains native dtype, as frozen ReductionContext did."
+  ],
+  "migrated": [
+    {
+      "path": "numerics.py",
+      "nodes": [
+        "_numeric_eps",
+        "_moment_dtype",
+        "_stable_l1_l2_sq",
+        "_masked_log2_positive",
+        "_moment_thresholds",
+        "_parse_renyi_order",
+        "renyi_order_label",
+        "_renyi_term",
+        "_renyi_entropy",
+        "_masked_log2_dimension",
+        "_masked_exp2_entropy",
+        "_safe_denominator"
+      ],
+      "sha256": "36e378eb5db344b601221c89a0ad0fb798bf3450dc6b505d529f78410df76967"
+    },
+    {
+      "path": "contracts.py",
+      "nodes": [
+        "RenyiSpec",
+        "RenyiMomentState",
+        "CanonicalSiteLayout",
+        "SiteAxisSpec",
+        "LocalFieldIncrement",
+        "SourceMeasure",
+        "PreAggregationField",
+        "FinalVergenceState"
+      ],
+      "sha256": "b7ba82b1497e735d502ba1b9c1c13060ba70a3d7bcee364cce920641c3968d1c"
+    },
+    {
+      "path": "observations.py",
+      "nodes": [
+        "PathPoint",
+        "ModuleSource",
+        "SiteDependencies",
+        "ProbedAggregationSite",
+        "SiteObservation",
+        "SiteTransition",
+        "build_site_transition",
+        "build_site_transition_batch"
+      ],
+      "sha256": "3a1d8fb0e96a4e4e46546c94015c9c2c8ce8f8e58a38e3c9bd7ca4a8a20aae28"
+    },
+    {
+      "path": "fields.py",
+      "nodes": [
+        "_canonical_source_dims",
+        "_canonical_feature_dims",
+        "build_source_measure",
+        "source_measure_from_strength",
+        "counting_source_measure",
+        "finalize_pre_aggregation_field",
+        "_measure_for_field",
+        "divide_by_source_measure",
+        "integrate_source_measure",
+        "compute_renyi_moments",
+        "_post_norms",
+        "compute_pre_statistics"
+      ],
+      "sha256": "ba0d3dfac46d87e7943c32114ec9c924fbdb19afd39e1ab3f6745a39ad389e06"
+    },
+    {
+      "path": "increments.py",
+      "nodes": [
+        "form_local_increment",
+        "_form_routed_delta"
+      ],
+      "sha256": "fbb6ce0d48272946ab6938d5f0197160e11a5c067bf5bdb2e3c7774183e536ad"
+    },
+    {
+      "path": "strategies.py",
+      "nodes": [
+        "StreamingFieldState",
+        "_AttentionTransitionFactors",
+        "FactorizedAttentionPathState"
+      ],
+      "sha256": "bc692a5e45e4a7c32ff66b9fbc43489831928efea420425b8f9ad527f99f35e5"
+    },
+    {
+      "path": "statistics.py",
+      "nodes": [
+        "publish_from_final_states"
+      ],
+      "sha256": "5cc82155200fb65862ccd4058c582cd8d99757ebc0b14a208017f3714c02b21a"
+    }
+  ]
+}

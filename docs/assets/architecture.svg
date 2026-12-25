@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="744" viewBox="0 0 1240 744" role="img" aria-labelledby="title desc">
+  <title id="title">Attribution Vergence toolkit and benchmark</title>
+  <desc id="desc">The toolkit spans aggregation nodes, path attribution, attribution geometry and structural measurement. NumPy handles attribution fields and PyTorch supports model measurements. Each benchmark pairs reproduction with held-out evaluation.</desc>
+  <rect width="1240" height="744" fill="#fff"/>
+  <g font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle">
+    <rect x="4" y="4" width="1232" height="395" rx="12" fill="#edf3fb"/>
+    <text x="620" y="46" font-size="32" font-weight="700" fill="#183863">Attribution Vergence</text>
+    <text x="165.5" y="86" font-size="23" font-weight="700" fill="#183863">Aggregation Nodes</text>
+    <rect x="18" y="100" width="295" height="37" rx="5" fill="#264d82"/>
+    <text x="165.5" y="126" font-size="21" font-weight="400" fill="#fff">Attention</text>
+    <rect x="18" y="142" width="295" height="37" rx="5" fill="#264d82"/>
+    <text x="165.5" y="168" font-size="21" font-weight="400" fill="#fff">Convolution</text>
+    <rect x="18" y="184" width="295" height="37" rx="5" fill="#264d82"/>
+    <text x="165.5" y="210" font-size="21" font-weight="400" fill="#fff">Linear Projection</text>
+    <rect x="18" y="226" width="295" height="37" rx="5" fill="#264d82"/>
+    <text x="165.5" y="252" font-size="21" font-weight="400" fill="#fff">Residual Addition</text>
+    <rect x="18" y="268" width="295" height="37" rx="5" fill="#264d82"/>
+    <text x="165.5" y="294" font-size="21" font-weight="400" fill="#fff">Average Pooling</text>
+    <text x="468.5" y="86" font-size="23" font-weight="700" fill="#183863">Attribution Engine</text>
+    <rect x="321" y="100" width="295" height="37" rx="5" fill="#265787"/>
+    <text x="468.5" y="126" font-size="21" font-weight="400" fill="#fff">Model Binding</text>
+    <rect x="321" y="142" width="295" height="37" rx="5" fill="#265787"/>
+    <text x="468.5" y="168" font-size="21" font-weight="400" fill="#fff">Path Integration</text>
+    <rect x="321" y="184" width="295" height="37" rx="5" fill="#265787"/>
+    <text x="468.5" y="210" font-size="21" font-weight="400" fill="#fff">Activation Capture</text>
+    <rect x="321" y="226" width="295" height="37" rx="5" fill="#265787"/>
+    <text x="468.5" y="252" font-size="21" font-weight="400" fill="#fff">Gradient Capture</text>
+    <rect x="321" y="268" width="295" height="37" rx="5" fill="#265787"/>
+    <text x="468.5" y="294" font-size="21" font-weight="400" fill="#fff">Site Observation</text>
+    <text x="771.5" y="86" font-size="23" font-weight="700" fill="#183863">Attribution Geometry</text>
+    <rect x="624" y="100" width="295" height="37" rx="5" fill="#245f8b"/>
+    <text x="771.5" y="126" font-size="21" font-weight="400" fill="#fff">Dynamic Routing</text>
+    <rect x="624" y="142" width="295" height="37" rx="5" fill="#245f8b"/>
+    <text x="771.5" y="168" font-size="21" font-weight="400" fill="#fff">Fixed Routing</text>
+    <rect x="624" y="184" width="295" height="37" rx="5" fill="#245f8b"/>
+    <text x="771.5" y="210" font-size="21" font-weight="400" fill="#fff">Attribution Fields</text>
+    <rect x="624" y="226" width="295" height="37" rx="5" fill="#245f8b"/>
+    <text x="771.5" y="252" font-size="21" font-weight="400" fill="#fff">Field Accumulation</text>
+    <rect x="624" y="268" width="295" height="37" rx="5" fill="#245f8b"/>
+    <text x="771.5" y="294" font-size="21" font-weight="400" fill="#fff">Factorized Reconstruction</text>
+    <text x="1074.5" y="86" font-size="23" font-weight="700" fill="#183863">Structural Measurement</text>
+    <rect x="927" y="100" width="295" height="37" rx="5" fill="#236887"/>
+    <text x="1074.5" y="126" font-size="21" font-weight="400" fill="#fff">Attribution Vergence</text>
+    <rect x="927" y="142" width="295" height="37" rx="5" fill="#236887"/>
+    <text x="1074.5" y="168" font-size="18" font-weight="400" fill="#fff">Pre-aggregation Local Complexity</text>
+    <rect x="927" y="184" width="295" height="37" rx="5" fill="#236887"/>
+    <text x="1074.5" y="210" font-size="18" font-weight="400" fill="#fff">Post-aggregation Local Complexity</text>
+    <rect x="927" y="226" width="295" height="37" rx="5" fill="#236887"/>
+    <text x="1074.5" y="252" font-size="21" font-weight="400" fill="#fff">Module Output Importance</text>
+    <rect x="927" y="268" width="295" height="37" rx="5" fill="#236887"/>
+    <text x="1074.5" y="294" font-size="20" font-weight="400" fill="#fff">Module &amp; Sample Reduction</text>
+    <rect x="18" y="317" width="598" height="69" rx="5" fill="#d5e4f6"/>
+    <text x="317" y="345" font-size="23" font-weight="700" fill="#183863">NumPy Interface</text>
+    <text x="317" y="372" font-size="21" font-weight="400" fill="#183863">Attribution Field Measurements</text>
+    <rect x="624" y="317" width="598" height="69" rx="5" fill="#d5e4f6"/>
+    <text x="923" y="345" font-size="23" font-weight="700" fill="#183863">PyTorch Interface</text>
+    <text x="923" y="372" font-size="21" font-weight="400" fill="#183863">Model-level Attribution and Measurement</text>
+    <rect x="4" y="412" width="1232" height="328" rx="12" fill="#e9f6f4"/>
+    <text x="620" y="453" font-size="32" font-weight="700" fill="#085959">Benchmark</text>
+    <text x="154" y="490" font-size="23" font-weight="700" fill="#085959">Phenomenon</text>
+    <text x="526" y="490" font-size="23" font-weight="700" fill="#085959">Reproduction</text>
+    <text x="993" y="490" font-size="23" font-weight="700" fill="#085959">Evaluation</text>
+    <rect x="18" y="505" width="272" height="106" rx="5" fill="#085959"/>
+    <text x="154" y="566" font-size="23" font-weight="700" fill="white">Grokking</text>
+    <rect x="298" y="505" width="458" height="32" rx="5" fill="#116762"/>
+    <text x="527" y="528" font-size="21" font-weight="400" fill="#fff">Algorithmic Task Generation</text>
+    <rect x="298" y="542" width="458" height="32" rx="5" fill="#116762"/>
+    <text x="527" y="565" font-size="21" font-weight="400" fill="#fff">Transformer Training</text>
+    <rect x="298" y="579" width="458" height="32" rx="5" fill="#116762"/>
+    <text x="527" y="602" font-size="21" font-weight="400" fill="#fff">Training Trajectory Sampling</text>
+    <rect x="764" y="505" width="458" height="32" rx="5" fill="#10766f"/>
+    <text x="993" y="528" font-size="21" font-weight="400" fill="#fff">Learning Phase Analysis</text>
+    <rect x="764" y="542" width="458" height="32" rx="5" fill="#10766f"/>
+    <text x="993" y="565" font-size="21" font-weight="400" fill="#fff">Accuracy Association</text>
+    <rect x="764" y="579" width="458" height="32" rx="5" fill="#10766f"/>
+    <text x="993" y="602" font-size="21" font-weight="400" fill="#fff">Held-out Seed Evaluation</text>
+    <rect x="18" y="620" width="272" height="106" rx="5" fill="#085959"/>
+    <text x="154" y="681" font-size="23" font-weight="700" fill="white">Adversarial Transfer</text>
+    <rect x="298" y="620" width="458" height="32" rx="5" fill="#116762"/>
+    <text x="527" y="643" font-size="21" font-weight="400" fill="#fff">Generative Model Adapters</text>
+    <rect x="298" y="657" width="458" height="32" rx="5" fill="#116762"/>
+    <text x="527" y="680" font-size="21" font-weight="400" fill="#fff">Adversarial Optimization</text>
+    <rect x="298" y="694" width="458" height="32" rx="5" fill="#116762"/>
+    <text x="527" y="717" font-size="21" font-weight="400" fill="#fff">Perturbation Trajectories</text>
+    <rect x="764" y="620" width="458" height="32" rx="5" fill="#10766f"/>
+    <text x="993" y="643" font-size="21" font-weight="400" fill="#fff">Generation Condition Analysis</text>
+    <rect x="764" y="657" width="458" height="32" rx="5" fill="#10766f"/>
+    <text x="993" y="680" font-size="21" font-weight="400" fill="#fff">Transferability Association</text>
+    <rect x="764" y="694" width="458" height="32" rx="5" fill="#10766f"/>
+    <text x="993" y="717" font-size="21" font-weight="400" fill="#fff">Held-out Image Evaluation</text>
+  </g>
+</svg>
