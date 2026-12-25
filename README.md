@@ -24,7 +24,7 @@
 **Can the way a model combines information reveal behavior that benchmark scores miss?** A network can memorize its training set long before it generalizes. A perturbation optimized on one model can also affect another. We study both phenomena by measuring how information from different inputs contributes to individual decisions.
 
 <p align="center">
-  <img src="docs/assets/overview.png" width="760" alt="An iceberg separates observed benchmark outcomes from two properties studied through internal measurements: progress toward generalization and adversarial transferability.">
+  <img src="docs/assets/overview.png" width="560" alt="An iceberg separates observed benchmark outcomes from two properties studied through internal measurements: progress toward generalization and adversarial transferability.">
 </p>
 
 *Figure 1 from the [paper](https://arxiv.org/pdf/2612.40643). Internal measurements connect the computation behind individual decisions to patterns of behavior across training runs and models.*
